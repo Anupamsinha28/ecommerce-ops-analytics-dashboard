@@ -57,10 +57,15 @@ RETURN
     DIVIDE ( CurrentGMV - PrevMonthGMV, PrevMonthGMV, BLANK () )
 
 GMV Rolling 3M Avg =
-AVERAGEX (
-    DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -3, MONTH ),
-    [GMV (Delivered)]
-)
+VAR EndDate = MAX ( dim_date[full_date] )
+VAR WindowDates = DATESINPERIOD ( dim_date[full_date], EndDate, -3, MONTH )
+VAR MonthsInWindow =
+    CALCULATETABLE (
+        VALUES ( dim_date[year_month] ),
+        WindowDates
+    )
+RETURN
+    AVERAGEX ( MonthsInWindow, [GMV (Delivered)] )
 
 
 // --- 2. Logistics & SLA KPIs ------------------------------------------------

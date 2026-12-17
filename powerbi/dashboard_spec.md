@@ -12,7 +12,7 @@ Load these 9 tables (`dim_date`, `dim_customers`, `dim_sellers`, `dim_products`,
 |---|---|---|---|---|---|---|
 | `fact_orders` | `purchase_date_key` | `dim_date` | `date_key` | Many-to-One | Single | Yes |
 | `fact_orders` | `customer_unique_id` | `dim_customers` | `customer_unique_id` | Many-to-One | Single | Yes |
-| `fact_order_items` | `order_id` | `fact_orders` | `order_id` | Many-to-One | Single (or Both for item→order filters) | Yes |
+| `fact_order_items` | `order_id` | `fact_orders` | `order_id` | Many-to-One | Both | Yes |
 | `fact_order_items` | `product_id` | `dim_products` | `product_id` | Many-to-One | Single | Yes |
 | `fact_order_items` | `seller_id` | `dim_sellers` | `seller_id` | Many-to-One | Single | Yes |
 | `fact_payments` | `order_id` | `fact_orders` | `order_id` | Many-to-One | Single | Yes |
