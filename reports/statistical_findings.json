@@ -1,0 +1,112 @@
+{
+  "kpis": {
+    "total_orders": 99441,
+    "delivered_orders": 96478,
+    "canceled_or_unavailable_orders": 1234,
+    "cancellation_rate_pct": 1.24,
+    "total_order_items": 112650,
+    "unique_customers": 96096,
+    "repeat_customers": 2997,
+    "repeat_purchase_rate_pct": 3.12,
+    "delivered_gmv_brl": 15419773.75,
+    "delivered_net_sales_brl": 13221498.11,
+    "delivered_freight_brl": 2198275.64,
+    "aov_brl": 159.83,
+    "overall_freight_ratio_pct": 14.26,
+    "on_time_delivery_rate_pct": 93.23,
+    "avg_delivery_time_days": 12.56,
+    "avg_review_score": 4.09,
+    "delivered_avg_review_score": 4.16
+  },
+  "chi_square_delivery_vs_review": {
+    "test": "Chi-Square Test of Independence: Delivery SLA vs Low Review Score (1-2 stars)",
+    "n_orders": 95824,
+    "chi2_statistic": 15086.6731,
+    "p_value": 0.0,
+    "dof": 1,
+    "cramers_v": 0.3968,
+    "late_low_review_rate_pct": 62.36,
+    "ontime_low_review_rate_pct": 9.23,
+    "relative_risk_late_vs_ontime": 6.75,
+    "contingency_table": {
+      "Low (1-2)": {
+        "Late": 3979,
+        "On-Time": 8257
+      },
+      "Satisfied/Neutral (3-5)": {
+        "Late": 2402,
+        "On-Time": 81186
+      }
+    }
+  },
+  "chi_square_payment_vs_cancellation": {
+    "test": "Chi-Square Test of Independence: Primary Payment Type vs Cancellation",
+    "n_orders": 99437,
+    "chi2_statistic": 153.0603,
+    "p_value": 5.761771827200536e-33,
+    "dof": 3,
+    "cramers_v": 0.0388,
+    "cancellation_rate_by_payment_pct": {
+      "boleto": 1.238,
+      "credit_card": 1.146,
+      "debit_card": 0.851,
+      "voucher": 3.618
+    },
+    "contingency_table": {
+      "Canceled/Unavailable": {
+        "boleto": 245,
+        "credit_card": 859,
+        "debit_card": 13,
+        "voucher": 114
+      },
+      "Not Canceled": {
+        "boleto": 19539,
+        "credit_card": 74116,
+        "debit_card": 1514,
+        "voucher": 3037
+      }
+    }
+  },
+  "welch_delay_on_reviews": {
+    "test": "Welch's t-test: Delivery Delay Days (Low 1-2 Stars vs High 4-5 Stars)",
+    "n_low_review": 12236,
+    "n_high_review": 75619,
+    "mean_delay_low_review_days": -5.12,
+    "sd_delay_low_review_days": 15.44,
+    "mean_delay_high_review_days": -13.13,
+    "sd_delay_high_review_days": 8.4,
+    "t_statistic": 56.1167,
+    "p_value": 0.0,
+    "cohens_d": 0.6451
+  },
+  "welch_freight_on_reviews": {
+    "test": "Welch's t-test: Freight Ratio (Low 1-2 Stars vs High 4-5 Stars)",
+    "n_low_review": 12237,
+    "n_high_review": 75626,
+    "mean_freight_ratio_low_pct": 21.39,
+    "sd_freight_ratio_low_pct": 12.91,
+    "mean_freight_ratio_high_pct": 20.72,
+    "sd_freight_ratio_high_pct": 12.48,
+    "t_statistic": 5.4112,
+    "p_value": 6.348935479593074e-08,
+    "cohens_d": 0.0534
+  },
+  "business_recommendations": [
+    {
+      "finding": "Late deliveries trigger a 62.36% low-review rate (1\u20132 stars) vs. 9.23% for on-time orders (6.75x higher risk; chi2=15,086.6731, p=0.00e+00, Cram\u00e9r's V=0.3968).",
+      "recommendation": "Introduce dynamic carrier SLA buffers by destination state/distance and automated proactive delay alerts plus partial freight vouchers before estimated delivery dates are breached."
+    },
+    {
+      "finding": "Low-review orders (1\u20132 stars) average -5.12 days relative to estimated delivery vs. -13.13 days for 4\u20135 star orders (Welch's t=56.1167, p=0.00e+00, Cohen's d=0.6451).",
+      "recommendation": "Penalize chronic late-shipping sellers in search ranking and enforce a 48-hour dispatch SLA; re-calibrate overly optimistic estimated delivery dates on long-haul South-to-Northeast routes."
+    },
+    {
+      "finding": "Low-review orders carry a significantly higher freight ratio (21.39%) than 4\u20135 star orders (20.72%, Welch's t=5.4112, p=6.35e-08).",
+      "recommendation": "Deploy regional fulfillment / seller micro-hubs for heavy, low-ASP categories and introduce cart-level free-shipping thresholds to raise AOV while compressing perceived freight burden."
+    },
+    {
+      "finding": "Cancellation rates differ significantly across payment methods (chi2=153.0603, p=5.76e-33, Cram\u00e9r's V=0.0388): {'boleto': 1.238, 'credit_card': 1.146, 'debit_card': 0.851, 'voucher': 3.618}.",
+      "recommendation": "Add automated PIX/WhatsApp expiry reminders for unpaid boleto/voucher checkouts and instant fallback to credit card or Pix on declined authorizations to recover high-intent orders."
+    }
+  ]
+}

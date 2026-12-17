@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Environment & Secrets
+.env
+*.env
+.kaggle/
+
+# Raw & Large Local Data (re-generated via scripts)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Power BI temp / cache
+*.pbix.bak
+powerbi/.pbi/localSettings.json
+powerbi/.pbi/cache.abf

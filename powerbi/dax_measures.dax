@@ -1,0 +1,149 @@
+// ============================================================================
+// Olist E-Commerce Operations & Customer Analytics - Power BI DAX Measures
+// ============================================================================
+
+// --- 1. Sales & Revenue KPIs ------------------------------------------------
+
+Total Orders =
+DISTINCTCOUNT ( fact_orders[order_id] )
+
+Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    fact_orders[is_delivered] = 1
+)
+
+Canceled Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    fact_orders[is_canceled] = 1
+)
+
+Cancellation Rate % =
+DIVIDE ( [Canceled Orders], [Total Orders], 0 )
+
+GMV (Delivered) =
+CALCULATE (
+    SUM ( fact_order_items[total_item_gmv] ),
+    fact_orders[is_delivered] = 1
+)
+
+Net Product Revenue =
+CALCULATE (
+    SUM ( fact_order_items[price] ),
+    fact_orders[is_delivered] = 1
+)
+
+Total Freight Revenue =
+CALCULATE (
+    SUM ( fact_order_items[freight_value] ),
+    fact_orders[is_delivered] = 1
+)
+
+AOV (Delivered) =
+DIVIDE ( [GMV (Delivered)], [Delivered Orders], 0 )
+
+Freight Ratio % =
+DIVIDE ( [Total Freight Revenue], [GMV (Delivered)], 0 )
+
+GMV MoM Growth % =
+VAR CurrentGMV = [GMV (Delivered)]
+VAR PrevMonthGMV =
+    CALCULATE (
+        [GMV (Delivered)],
+        DATEADD ( dim_date[full_date], -1, MONTH )
+    )
+RETURN
+    DIVIDE ( CurrentGMV - PrevMonthGMV, PrevMonthGMV, BLANK () )
+
+GMV Rolling 3M Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -3, MONTH ),
+    [GMV (Delivered)]
+)
+
+
+// --- 2. Logistics & SLA KPIs ------------------------------------------------
+
+On-Time Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    fact_orders[is_delivered] = 1,
+    fact_orders[is_on_time] = 1
+)
+
+Late Delivered Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    fact_orders[is_delivered] = 1,
+    fact_orders[is_late] = 1
+)
+
+On-Time Delivery Rate % =
+DIVIDE ( [On-Time Delivered Orders], [Delivered Orders], 0 )
+
+Avg Delivery Time (Days) =
+CALCULATE (
+    AVERAGE ( fact_orders[delivery_time_days] ),
+    fact_orders[is_delivered] = 1
+)
+
+Avg Delay vs Estimate (Days) =
+CALCULATE (
+    AVERAGE ( fact_orders[delivery_delay_days] ),
+    fact_orders[is_delivered] = 1
+)
+
+Avg Shipping Distance (km) =
+AVERAGE ( fact_order_items[seller_customer_distance_km] )
+
+
+// --- 3. Customer Retention & Cohort KPIs ------------------------------------
+
+Active Unique Customers =
+DISTINCTCOUNT ( fact_orders[customer_unique_id] )
+
+Repeat Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[customer_unique_id] ),
+    dim_customers[is_repeat_customer] = 1
+)
+
+Repeat Purchase Rate % =
+DIVIDE ( [Repeat Customers], [Active Unique Customers], 0 )
+
+
+// --- 4. Customer Satisfaction & Review KPIs ---------------------------------
+
+Avg Review Score =
+AVERAGE ( fact_reviews[review_score] )
+
+Low Review Orders (1-2 Stars) =
+CALCULATE (
+    DISTINCTCOUNT ( fact_reviews[order_id] ),
+    fact_reviews[is_low_review] = 1
+)
+
+Low Review Rate % =
+DIVIDE (
+    [Low Review Orders (1-2 Stars)],
+    DISTINCTCOUNT ( fact_reviews[order_id] ),
+    0
+)
+
+Avg Review Score (Late Orders) =
+CALCULATE (
+    [Avg Review Score],
+    fact_orders[is_delivered] = 1,
+    fact_orders[is_late] = 1
+)
+
+Avg Review Score (On-Time Orders) =
+CALCULATE (
+    [Avg Review Score],
+    fact_orders[is_delivered] = 1,
+    fact_orders[is_on_time] = 1
+)
+
+SLA Review Score Penalty =
+[Avg Review Score (On-Time Orders)] - [Avg Review Score (Late Orders)]
