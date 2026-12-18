@@ -64,8 +64,6 @@ End-to-end analytics engineering, PostgreSQL star-schema modeling, statistical h
 │   ├── figures/              # Generated matplotlib/seaborn charts
 │   ├── statistical_findings.md
 │   └── dashboard_preview.html # Open in browser for interactive 4-page preview
-├── docs/
-│   └── interview_prep.md     # Resume-mapped interview Q&A guide
 ├── docker-compose.yml        # Optional local PostgreSQL 16 container
 ├── requirements.txt
 └── tests/
